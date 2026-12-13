@@ -1,0 +1,190 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Girão–Narayanan: subgraphs of large connectivity and chromatic number"
+  description: >-
+    A Lean 4 / Mathlib formalization of Girão and Narayanan, Subgraphs of large connectivity and
+    chromatic number (Bull. London Math. Soc. 2022), in the stronger form used by Delcourt and
+    Postle (Theorem 5.1 of Reducing linear Hadwiger's conjecture to coloring small graphs).
+    Setting: V is a type with [Fintype V] (finite graphs only), G : SimpleGraph V, subgraphs are
+    induced subgraphs G[U] = G.induce (U : Set V) for U : Finset V; "m-colourable" is Mathlib's
+    SimpleGraph.Colorable m and χ is Mathlib's SimpleGraph.chromaticNumber with values in ℕ∞.
+    "k-connected" is Mader.IsKConnected, imported (not copied) from the registered entry
+    PALOMAR-2026-10-23-000016 and reproduced verbatim in the Challenge: a graph on a finite type
+    is k-connected iff it has more than k vertices and the subgraph induced on the complement of
+    every vertex set S with S.ncard < k is connected (so a single vertex is not 1-connected).
+    Five compared statements. (1) GiraoNarayanan.girao_narayanan: for natural numbers k, N with
+    k ≥ 1 and 7k ≤ N + 1, if G is not N-colourable then there is U : Finset V such that G[U] is
+    k-connected and G[U] is not (N − 6k)-colourable; N − 6k is natural subtraction, never
+    truncated here because 7k ≤ N + 1 gives N ≥ 6k (for k = 1, N = 6 it is 0 and the conclusion
+    "not 0-colourable" says that U is nonempty). (2) GiraoNarayanan.girao_narayanan_chromaticNumber:
+    for k ≥ 1, if 7k ≤ χ(G) (in ℕ∞) then there is U such that G[U] is k-connected and
+    χ(G) ≤ χ(G[U]) + 6k, i.e. χ(G[U]) ≥ χ(G) − 6k (Delcourt–Postle, Theorem 5.1). (3)
+    GiraoNarayanan.connectivity_and_chromatic: for k ≥ 1, if 7k ≤ χ(G) then there is U such that
+    G[U] is k-connected and k ≤ χ(G[U]); this is the conclusion of the paper's Theorem 1.1 under
+    the weaker hypothesis χ(G) ≥ 7k (the paper assumes χ(G) ≥ 7k + 1). (4)
+    GiraoNarayanan.complete_boundary (sanity check): for every k ≥ 1 the complete graph on Fin (7k)
+    is not (7k − 1)-colourable, so the hypotheses of (1) hold at the boundary N = 7k − 1, and it
+    has an induced subgraph that is k-connected and not (k − 1)-colourable. (5)
+    GiraoNarayanan.isKConnected_top_iff (sanity check of the definition): for all natural numbers
+    n, k, the complete graph on Fin n is k-connected iff k < n. The list-colouring result
+    (Theorem 1.2 of the paper) is not formalized.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C40"]
+
+repository:
+  role: "substantive-development"
+
+sources:
+  - title: "Subgraphs of large connectivity and chromatic number"
+    authors:
+      - "António Girão"
+      - "Bhargav Narayanan"
+    id: "doi:10.1112/blms.12569"
+    type: "paper"
+    location: "Bulletin of the London Mathematical Society 54 (2022), no. 3, 868–875; arXiv:2004.00533v2 (followed): Theorem 1.1, Lemmas 2.1 and 2.2, Claims 3.1 and 3.2 (Section 3)."
+    relationship: "formalizes"
+    note: >-
+      The proof of Theorem 1.1 (templates of degree at most 2k² with forbidden lists of size at
+      most 2k, inextensible sets, Lemma 2.1, Lemma 2.2, Claim 3.1 via the gluing of two
+      colourings along the separator X, Claim 3.2 via a greedy cut of the colour classes) is
+      followed with a palette of N colours instead of 7k, under 7k ≤ N + 1 and k ≥ 1; the minimal
+      inextensible set U gives the subgraph, so the subgraph is induced. With N = χ(G) − 1 this
+      gives the conclusion χ(G[U]) ≥ χ(G) − 6k already from χ(G) ≥ 7k, the form stated without
+      proof by Delcourt and Postle (Theorem 5.1), and hence the paper's Theorem 1.1 with χ(G) ≥ 7k
+      in place of 7k + 1. Errata and remarks (none changes a statement of the paper): (i) in the
+      proof of Claim 3.1 the second template is defined on U'' = X ∩ Z; it must be X ∪ Z. (ii)
+      Lemma 2.2 uses that the palette has more than 4k colours (here N > 4k, which follows from
+      7k ≤ N + 1 and k ≥ 1). (iii) The separate case of Claim 3.1 where H is a complete graph
+      with at most k vertices needs, with a palette of N colours, N ≥ 5k, which holds since
+      N ≥ 7k − 1; the formalization proves that a minimal inextensible set has more than k
+      vertices. (iv) In Claim 3.2 the displayed bound for |L_m| sums over v ∈ L_m; it should be
+      v ∈ I_m. With N colours the greedy cut produces at most q + 2k groups (q the number of
+      colour classes), each with at least N − 4k free colours. Not formalized: Theorem 1.2 (list
+      colouring) and Section 4. The formalization is by a different author; the article's authors
+      were not involved.
+    license: "all rights reserved"
+    author_endorsement: "not-contacted"
+  - title: "Reducing linear Hadwiger's conjecture to coloring small graphs"
+    authors:
+      - "Michelle Delcourt"
+      - "Luke Postle"
+    id: "arXiv:2108.01633"
+    type: "paper"
+    location: "arXiv:2108.01633v5, Theorem 5.1 (statement only)."
+    relationship: "background"
+    note: >-
+      Source of the χ(G) ≥ 7k, χ(H) ≥ χ(G) − 6k form of the Girão–Narayanan theorem, which
+      Delcourt and Postle state as implicit in the proof of Girão and Narayanan.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-10-23-000016"
+    relationship: "builds-on"
+    note: >-
+      PALOMAR-2026-10-23-000016 v1 (jtraverso/mader-connectivity @
+      b471abcdfbb303aabc1af26f4531e080729bb469), required as a Lake dependency at that commit: the
+      definition Mader.IsKConnected (module MaderLib.Mader) is imported, not copied, in the library
+      and the Solution; the Challenge reproduces it verbatim so that it imports only Mathlib.
+      Mader's theorem itself is not used.
+
+status:
+  scope: >-
+    Proved: the five statements above, with 0 sorry. Inputs taken as hypotheses: none. The
+    Girão–Narayanan theorem is proved for finite simple graphs in the palette-N form (1) for
+    every k ≥ 1 and N with 7k ≤ N + 1, and in the chromatic-number forms (2) and (3) under
+    χ(G) ≥ 7k. Not formalized: the list-colouring Theorem 1.2 of the paper, infinite graphs, and
+    the remarks of Section 4. Provenance: GiraoNarayananLib/{Coloring,Templates,Glue,Main}.lean
+    were written in an unpublished development branch (thm16, commit caba49c, directory
+    GiraoNarayanan/) of the Delcourt–Postle formalization jtraverso/delcourt-postle-small-graphs
+    and imported with only the module
+    paths of their import lines changed; Corollaries.lean, the Challenge, the Solution and the
+    checks are new here. Palomar verifies the submitted commit.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        The agent wrote the Lean library (statement design, templates, Lemmas 2.1–2.2, Claims
+        3.1–3.2) during the Delcourt–Postle formalization, then the corollaries, sanity checks and
+        Palomar packaging here. Checked locally with Lean v4.35.0-rc3 and Mathlib
+        c55e6e786f49471c72fbddbec5415808896aec1e by compiling every module with `lake env lean`,
+        `#print axioms` of the five compared theorems, and a diff of the `pp.all` elaborated
+        Challenge and Solution statements and of the definition Mader.IsKConnected.
+      cost:
+        wall_time: "about 7 hours (library about 6 hours, corollaries and packaging about 1 hour)"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "subscription-based"
+  notes: >-
+    The result was chosen by the human author; the Lean proofs are AI-generated and mechanically
+    checked (no sorry, axioms limited to propext, Classical.choice and Quot.sound).
+
+fidelity:
+  divergences: >-
+    Graphs are finite (Fintype V). The subgraph H is an induced subgraph G[U], which is stronger
+    than the paper's "subgraph". Colourings use Mathlib's Colorable; inside the library a
+    colouring of G[W] is a function V → ℕ with values below the palette size on W (ColOn), and
+    templates are tuples (S, c, F) relative to a vertex set U with c : V → ℕ and F : V → Finset ℕ.
+    The palette has N colours with 7k ≤ N + 1 instead of exactly 7k. k-connectivity follows the
+    standard definition (more than k vertices, connected after deleting fewer than k vertices)
+    of the registered dependency. χ(G) ≥ 7k is written 7 * (k : ℕ∞) ≤ G.chromaticNumber, and
+    χ(G[U]) ≥ χ(G) − 6k is written χ(G) ≤ χ(G[U]) + 6k to avoid truncated subtraction in ℕ∞.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5: the statements were compared with Theorem 1.1, Lemmas 2.1
+    and 2.2 and Claims 3.1 and 3.2 of arXiv:2004.00533v2 and with Theorem 5.1 of Delcourt–Postle.
+    Degenerate cases checked: k = 0 is excluded by hk (with k = 0 statement (3) would fail for the
+    empty graph); for an empty vertex type the hypotheses of (1)–(3) never hold; the boundary
+    N = 7k − 1 (χ(G) = 7k) is attained for every k ≥ 1 by the complete graph on 7k vertices
+    (statement (4)); for k = 1, N = 6 the conclusion of (1) is a connected induced subgraph with
+    at least two vertices; N − 6k is never truncated under 7k ≤ N + 1; under the imported
+    definition K_n is k-connected iff k < n (statement (5)). No independent human mathematical
+    review has been performed. No mathematical novelty is claimed: the χ(G) − 6k form is stated
+    by Delcourt–Postle and the proof is that of Girão–Narayanan with a palette of N colours.
+
+alignment:
+  namespace: "GiraoNarayanan"
+  statements:
+    - source: "Girão–Narayanan, proof of Theorem 1.1 with a palette of N colours: k ≥ 1, 7k ≤ N + 1, G not N-colourable ⇒ some G[U] k-connected and not (N − 6k)-colourable"
+      lean: "GiraoNarayanan.girao_narayanan"
+      module: "GiraoNarayananChallenge"
+      status: "proved"
+    - source: "Delcourt–Postle, Theorem 5.1: k ≥ 1, χ(G) ≥ 7k ⇒ some G[U] k-connected with χ(G) ≤ χ(G[U]) + 6k"
+      lean: "GiraoNarayanan.girao_narayanan_chromaticNumber"
+      module: "GiraoNarayananChallenge"
+      status: "proved"
+    - source: "Girão–Narayanan, Theorem 1.1 under χ(G) ≥ 7k (paper: 7k + 1), k ≥ 1: some G[U] k-connected with χ(G[U]) ≥ k"
+      lean: "GiraoNarayanan.connectivity_and_chromatic"
+      module: "GiraoNarayananChallenge"
+      status: "proved"
+    - source: "Sanity check, k ≥ 1: K_{7k} is not (7k − 1)-colourable and has a k-connected induced subgraph that is not (k − 1)-colourable"
+      lean: "GiraoNarayanan.complete_boundary"
+      module: "GiraoNarayananChallenge"
+      status: "proved"
+    - source: "Sanity check of the definition: K_n is k-connected iff k < n"
+      lean: "GiraoNarayanan.isKConnected_top_iff"
+      module: "GiraoNarayananChallenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib and the Lean community.

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "GiraoNarayananChallenge",
+  "solution_module": "GiraoNarayananSolution",
+  "theorem_names": [
+    "GiraoNarayanan.girao_narayanan",
+    "GiraoNarayanan.girao_narayanan_chromaticNumber",
+    "GiraoNarayanan.connectivity_and_chromatic",
+    "GiraoNarayanan.complete_boundary",
+    "GiraoNarayanan.isKConnected_top_iff"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

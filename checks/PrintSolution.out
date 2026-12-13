@@ -1,0 +1,273 @@
+def Mader.IsKConnected.{u_1} : {V : Type u_1} → [Fintype.{u_1} V] → (G : SimpleGraph.{u_1} V) → (k : Nat) → Prop :=
+fun {V : Type u_1} [inst : Fintype.{u_1} V] (G : SimpleGraph.{u_1} V) (k : Nat) =>
+  And (@LT.lt.{0} Nat instLTNat k (@Fintype.card.{u_1} V inst))
+    (∀ (S : Set.{u_1} V),
+      @LT.lt.{0} Nat instLTNat (@Set.ncard.{u_1} V S) k →
+        @SimpleGraph.Connected.{u_1} (@Set.Elem.{u_1} V (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) S))
+          (@SimpleGraph.induce.{u_1} V (@Compl.compl.{u_1} (Set.{u_1} V) (@Set.instCompl.{u_1} V) S) G))
+@GiraoNarayanan.girao_narayanan.{u_1} : ∀ {V : Type u_1} [Fintype.{u_1} V] (G : SimpleGraph.{u_1} V) (k N : Nat)
+  (hk : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k)
+  (hN :
+    @LE.le.{0} Nat instLENat
+      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+        (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)
+      (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) N
+        (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+  (hG : Not (@SimpleGraph.Colorable.{u_1} V G N)),
+  @Exists.{u_1 + 1} (Finset.{u_1} V) fun (U : Finset.{u_1} V) =>
+    And
+      (@Mader.IsKConnected.{u_1}
+        (@Set.Elem.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U))
+        (@FinsetCoe.fintype.{u_1} V U)
+        (@SimpleGraph.induce.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U) G) k)
+      (Not
+        (@SimpleGraph.Colorable.{u_1}
+          (@Set.Elem.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U))
+          (@SimpleGraph.induce.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U) G)
+          (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) N
+            (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+              (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6))) k))))
+@GiraoNarayanan.girao_narayanan_chromaticNumber.{u_1} : ∀ {V : Type u_1} [Fintype.{u_1} V] (G : SimpleGraph.{u_1} V)
+  (k : Nat) (hk : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k)
+  (hχ :
+    @LE.le.{0} ENat instLEENat
+      (@HMul.hMul.{0, 0, 0} ENat ENat ENat
+        (@instHMul.{0} ENat
+          (@Distrib.toMul.{0} ENat
+            (@instDistribOfSemiring.{0} ENat (@CommSemiring.toSemiring.{0} ENat instCommSemiringENat))))
+        (@OfNat.ofNat.{0} ENat (nat_lit 7)
+          (@instOfNatAtLeastTwo.{0} ENat (nat_lit 7) ENat.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))))
+        (@Nat.cast.{0} ENat ENat.instNatCast k))
+      (@SimpleGraph.chromaticNumber.{u_1} V G)),
+  @Exists.{u_1 + 1} (Finset.{u_1} V) fun (U : Finset.{u_1} V) =>
+    And
+      (@Mader.IsKConnected.{u_1}
+        (@Set.Elem.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U))
+        (@FinsetCoe.fintype.{u_1} V U)
+        (@SimpleGraph.induce.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U) G) k)
+      (@LE.le.{0} ENat instLEENat (@SimpleGraph.chromaticNumber.{u_1} V G)
+        (@HAdd.hAdd.{0, 0, 0} ENat ENat ENat (@instHAdd.{0} ENat instAddENat)
+          (@SimpleGraph.chromaticNumber.{u_1}
+            (@Set.Elem.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U))
+            (@SimpleGraph.induce.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U)
+              G))
+          (@HMul.hMul.{0, 0, 0} ENat ENat ENat
+            (@instHMul.{0} ENat
+              (@Distrib.toMul.{0} ENat
+                (@instDistribOfSemiring.{0} ENat (@CommSemiring.toSemiring.{0} ENat instCommSemiringENat))))
+            (@OfNat.ofNat.{0} ENat (nat_lit 6)
+              (@instOfNatAtLeastTwo.{0} ENat (nat_lit 6) ENat.instNatCast
+                (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+                  (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))))
+            (@Nat.cast.{0} ENat ENat.instNatCast k))))
+@GiraoNarayanan.connectivity_and_chromatic.{u_1} : ∀ {V : Type u_1} [Fintype.{u_1} V] (G : SimpleGraph.{u_1} V)
+  (k : Nat) (hk : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k)
+  (hχ :
+    @LE.le.{0} ENat instLEENat
+      (@HMul.hMul.{0, 0, 0} ENat ENat ENat
+        (@instHMul.{0} ENat
+          (@Distrib.toMul.{0} ENat
+            (@instDistribOfSemiring.{0} ENat (@CommSemiring.toSemiring.{0} ENat instCommSemiringENat))))
+        (@OfNat.ofNat.{0} ENat (nat_lit 7)
+          (@instOfNatAtLeastTwo.{0} ENat (nat_lit 7) ENat.instNatCast
+            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 6) (instOfNatNat (nat_lit 6)))
+              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))))
+        (@Nat.cast.{0} ENat ENat.instNatCast k))
+      (@SimpleGraph.chromaticNumber.{u_1} V G)),
+  @Exists.{u_1 + 1} (Finset.{u_1} V) fun (U : Finset.{u_1} V) =>
+    And
+      (@Mader.IsKConnected.{u_1}
+        (@Set.Elem.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U))
+        (@FinsetCoe.fintype.{u_1} V U)
+        (@SimpleGraph.induce.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U) G) k)
+      (@LE.le.{0} ENat instLEENat (@Nat.cast.{0} ENat ENat.instNatCast k)
+        (@SimpleGraph.chromaticNumber.{u_1}
+          (@Set.Elem.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U))
+          (@SimpleGraph.induce.{u_1} V (@SetLike.coe.{u_1, u_1} (Finset.{u_1} V) V (@Finset.instSetLike.{u_1} V) U) G)))
+GiraoNarayanan.complete_boundary : ∀ (k : Nat)
+  (hk : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) k),
+  And
+    (Not
+      (@SimpleGraph.Colorable.{0}
+        (Fin
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))
+        (@Top.top.{0}
+          (SimpleGraph.{0}
+            (Fin
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+          (@BooleanAlgebra.toTop.{0}
+            (SimpleGraph.{0}
+              (Fin
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+            (@CompleteBooleanAlgebra.toBooleanAlgebra.{0}
+              (SimpleGraph.{0}
+                (Fin
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+              (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0}
+                (SimpleGraph.{0}
+                  (Fin
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                (@SimpleGraph.completeAtomicBooleanAlgebra.{0}
+                  (Fin
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))))))
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat)
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+    (@Exists.{1}
+      (Finset.{0}
+        (Fin
+          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+            (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+      fun
+        (U :
+          Finset.{0}
+            (Fin
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))) =>
+      And
+        (@Mader.IsKConnected.{0}
+          (@Set.Elem.{0}
+            (Fin
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))
+            (@SetLike.coe.{0, 0}
+              (Finset.{0}
+                (Fin
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+              (Fin
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))
+              (@Finset.instSetLike.{0}
+                (Fin
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+              U))
+          (@FinsetCoe.fintype.{0}
+            (Fin
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))
+            U)
+          (@SimpleGraph.induce.{0}
+            (Fin
+              (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))
+            (@SetLike.coe.{0, 0}
+              (Finset.{0}
+                (Fin
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+              (Fin
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))
+              (@Finset.instSetLike.{0}
+                (Fin
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+              U)
+            (@Top.top.{0}
+              (SimpleGraph.{0}
+                (Fin
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+              (@BooleanAlgebra.toTop.{0}
+                (SimpleGraph.{0}
+                  (Fin
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                (@CompleteBooleanAlgebra.toBooleanAlgebra.{0}
+                  (SimpleGraph.{0}
+                    (Fin
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                  (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0}
+                    (SimpleGraph.{0}
+                      (Fin
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                    (@SimpleGraph.completeAtomicBooleanAlgebra.{0}
+                      (Fin
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))))))))
+          k)
+        (Not
+          (@SimpleGraph.Colorable.{0}
+            (@Set.Elem.{0}
+              (Fin
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))
+              (@SetLike.coe.{0, 0}
+                (Finset.{0}
+                  (Fin
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                (Fin
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))
+                (@Finset.instSetLike.{0}
+                  (Fin
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                U))
+            (@SimpleGraph.induce.{0}
+              (Fin
+                (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                  (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))
+              (@SetLike.coe.{0, 0}
+                (Finset.{0}
+                  (Fin
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                (Fin
+                  (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                    (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))
+                (@Finset.instSetLike.{0}
+                  (Fin
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                U)
+              (@Top.top.{0}
+                (SimpleGraph.{0}
+                  (Fin
+                    (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                      (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                (@BooleanAlgebra.toTop.{0}
+                  (SimpleGraph.{0}
+                    (Fin
+                      (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                        (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                  (@CompleteBooleanAlgebra.toBooleanAlgebra.{0}
+                    (SimpleGraph.{0}
+                      (Fin
+                        (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                          (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                    (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0}
+                      (SimpleGraph.{0}
+                        (Fin
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k)))
+                      (@SimpleGraph.completeAtomicBooleanAlgebra.{0}
+                        (Fin
+                          (@HMul.hMul.{0, 0, 0} Nat Nat Nat (@instHMul.{0} Nat instMulNat)
+                            (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7))) k))))))))
+            (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) k
+              (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))))
+GiraoNarayanan.isKConnected_top_iff : ∀ (n k : Nat),
+  Iff
+    (@Mader.IsKConnected.{0} (Fin n) (Fin.fintype n)
+      (@Top.top.{0} (SimpleGraph.{0} (Fin n))
+        (@BooleanAlgebra.toTop.{0} (SimpleGraph.{0} (Fin n))
+          (@CompleteBooleanAlgebra.toBooleanAlgebra.{0} (SimpleGraph.{0} (Fin n))
+            (@CompleteAtomicBooleanAlgebra.toCompleteBooleanAlgebra.{0} (SimpleGraph.{0} (Fin n))
+              (@SimpleGraph.completeAtomicBooleanAlgebra.{0} (Fin n))))))
+      k)
+    (@LT.lt.{0} Nat instLTNat k n)

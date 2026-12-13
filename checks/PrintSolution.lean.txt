@@ -1,0 +1,10 @@
+import GiraoNarayananSolution
+
+set_option pp.all true
+
+#print Mader.IsKConnected
+#check @GiraoNarayanan.girao_narayanan
+#check @GiraoNarayanan.girao_narayanan_chromaticNumber
+#check @GiraoNarayanan.connectivity_and_chromatic
+#check @GiraoNarayanan.complete_boundary
+#check @GiraoNarayanan.isKConnected_top_iff

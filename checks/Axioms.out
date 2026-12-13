@@ -1,0 +1,5 @@
+'GiraoNarayanan.girao_narayanan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GiraoNarayanan.girao_narayanan_chromaticNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GiraoNarayanan.connectivity_and_chromatic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GiraoNarayanan.complete_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GiraoNarayanan.isKConnected_top_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

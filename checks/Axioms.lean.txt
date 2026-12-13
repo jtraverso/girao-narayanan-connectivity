@@ -1,0 +1,7 @@
+import GiraoNarayananSolution
+
+#print axioms GiraoNarayanan.girao_narayanan
+#print axioms GiraoNarayanan.girao_narayanan_chromaticNumber
+#print axioms GiraoNarayanan.connectivity_and_chromatic
+#print axioms GiraoNarayanan.complete_boundary
+#print axioms GiraoNarayanan.isKConnected_top_iff
